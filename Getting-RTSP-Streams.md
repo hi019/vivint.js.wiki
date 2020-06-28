@@ -10,7 +10,6 @@ For convenience, I've wrote a script that automatically assembles a RSTP URL wit
 
 1. Clone vivint.js
 2. Install dependencies: `npm install` or `yarn`
-3. Run `yarn link vivint.js` (or for `npm`: `npm link` then `npm link vivint.js`) 
 3. Open `examples/rtsp-stream.ts` and change `username` and `password` 
 4. Run `npx ts-node examples/rtsp-stream.ts` (or without `npx`: `node_modules/.bin/ts-node examples/rtsp-stream.ts`)
 
