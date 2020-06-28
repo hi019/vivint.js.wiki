@@ -1,22 +1,24 @@
 Vivint provides multiple RTSP feeds for each camera:
 
 * Local: eg `rtsp://PANEL_LOCAL_IP:8554/Video-XX_SD` - only reachable via LAN
-* Global: eg `rtsp://livevid.vivint.com:443/XXXXXXXX/XXXX/Video-XX_SD` - reachable from anywhere, does not require authentication
+* Global: eg `rtsp://livevid.vivint.com:443/XXXXXXXX/XXXX/Video-XX_SD` - reachable from anywhere
 
-Here's how to obtain them:
+To access the feeds, you must go through the Vivint Panel (instead of individual cameras)
 
-## Project setup
+## How to obtain an RTSP stream
+For convenience, I've wrote a script that automatically assembles a RSTP URL with authentication. Here's how to run it.
+
 1. Clone vivint.js
 2. Install dependencies: `npm install` or `yarn`
+3. Run `yarn link vivint.js` (or for `npm`: `npm link` then `npm link vivint.js`) 
 3. Open `examples/rtsp-stream.ts` and change `username` and `password` 
+4. Run `npx ts-node examples/rtsp-stream.ts` (or without `npx`: `node_modules/.bin/ts-node examples/rtsp-stream.ts`)
 
-## Local RTSP
-1. Run the RTSP fetcher example: `npx ts-node examples/rtsp-stream.ts` (or without `npx`: `node_modules/.bin/ts-node examples/rtsp-stream.ts`
-2. All your cameras should be listed under `DEVICES`. On each camera there is a `cous` property, which is the local RTSP stream URL, and `n` which is the camera name.
-3. If your output is like mine, the IP listed for `cous` does not exist on my network (it is supposed to be the local IP of your panel). However the rest of the URL is correct, so just replace the IP with your panel's local IP (can find by doing network scan). Save that URL.
-4. Now we need authentication. In the script output, you will see `username` and `password` simply add those to the RTSP URL from the last step like this: `rtsp://username:password@XX.XXX.XX.XX:8554/Video-XX_SD`
-5. Now you have your local RTSP stream! Note that the default is `_SD` is indicated by the path. If you remove `_SD` it should be HD (eg `rtsp://username:password@XX.XXX.XX.XX:8554/Video-XX_SD` -> `rtsp://username:password@XX.XXX.XX.XX:8554/Video-XX`)
+## How it works
+1. Get all panels with `getPanels`
+2. Call `getPanelPassword`, which calls /api/panel-login/${panelId}` and returns a username and password (for the first panel from step 1) that is used for all RTSP feeds
+3. Call `getCameras`, then for each camera, add step 2 credentials to the RTSP path in `camera.cous` (see image) to form a local stream URL
+4. To get the camera's global URL, do the same as the previous step but with `camera.ceu[0]` instead of `camera.cous`
 
-## Global RTSP
-1. Run the RTSP fetcher example: `npx ts-node examples/rtsp-stream.ts` (or without `npx`: `node_modules/.bin/ts-node examples/rtsp-stream.ts`
-2. All your cameras should be listed under `DEVICES`. Each camera has a `n` property, which is the camera name, and `ceu`, which is your global RTSP stream. No authentication is required, but remember if Vivint goes down then this feed will not work. Also, the local RTSP feed is probably faster because it fetches the feed directly from the device, where the global RTSP feed does `VLC > Vivint > Your Panel`
+### Notes
+* For me, the IP in `camera.cous` did not exist on my LAN. However, the IP in `camera.cia` did. The script should automatically suggest `camera.cia` at the bottom of its output
