@@ -15,7 +15,7 @@ For convenience, I've wrote a script that automatically assembles a RSTP URL wit
 
 ## How it works
 1. Get all panels with `getPanels`
-2. Call `getPanelPassword`, which calls /api/panel-login/${panelId}` and returns a username and password (for the first panel from step 1) that is used for all RTSP feeds
+2. Call `getPanelPassword`, which calls `/api/panel-login/${panelId}` and returns a username and password (for the first panel from step 1) that is used for all RTSP feeds
 3. Call `getCameras`, then for each camera, add step 2 credentials to the RTSP path in `camera.cous` (see image) to form a local stream URL
 4. To get the camera's global URL, do the same as the previous step but with `camera.ceu[0]` instead of `camera.cous`
 
