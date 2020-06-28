@@ -1,6 +1,6 @@
 Vivint provides multiple RTSP feeds for each camera:
 
-* Local: eg `rtsp://PANEL_LOCAL_IP:8554/Video-59_SD` - only reachable via LAN
+* Local: eg `rtsp://PANEL_LOCAL_IP:8554/Video-XX_SD` - only reachable via LAN
 * Global: eg `rtsp://livevid.vivint.com:443/XXXXXXXX/XXXX/Video-XX_SD` - reachable from anywhere, does not require authentication
 
 Here's how to obtain them:
